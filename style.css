@@ -2,7 +2,7 @@
    SHRADDHA DAMSE - PERSONAL PORTFOLIO
 
    CONTENTS
-   1.  Colours and reusable values
+   1.  Colours and reusable values (light and dark themes)
    2.  Base styles
    3.  Reusable pieces (container, buttons, icons)
    4.  Header and navigation
@@ -12,9 +12,10 @@
    8.  Projects
    9.  Contact
    10. Footer
-   11. Animations
-   12. Responsive design (tablet, mobile)
-   13. Reduced motion
+   11. Back to Top button
+   12. Animations
+   13. Responsive design (tablet, mobile)
+   14. Reduced motion
    ========================================================== */
 
 /* Google Fonts: Poppins for headings, Nunito for reading text.
@@ -30,8 +31,9 @@
   --purple: #7a3fd1;
   --magenta: #b8388f;
 
-  --white: #ffffff;
-  --cream: #fffafd;
+  --white: #ffffff;        /* text on purple buttons */
+  --cream: #fffafd;        /* page background */
+  --surface: #ffffff;      /* cards, fields and light buttons */
   --pink: #ffd9e8;
   --rose: #ffcfdc;
   --lavender: #e5dbff;
@@ -39,7 +41,34 @@
   --peach: #ffdfcc;
   --apricot: #ffe8cf;
 
-  --gradient-main: linear-gradient(120deg, var(--purple), var(--magenta));
+  --accent-dark: #5a26ab;  /* links on hover */
+  --code-orange: #a83b1c;
+  --tag-purple: #4f2496;
+  --tag-pink: #8a1f58;
+  --tag-peach: #853412;
+  --note-text: #5c3a2a;
+  --footer-text: #4f3d69;
+
+  --field-border: #a48fc4;
+  --placeholder: #75648f;
+  --error: #b01c43;
+  --success-bg: #ddf6e9;
+  --success-text: #17563a;
+
+  --gradient-main: linear-gradient(120deg, #7a3fd1, #b8388f);
+  --gradient-text: linear-gradient(120deg, var(--purple), var(--magenta));
+
+  /* Section backgrounds */
+  --header-bg: rgba(255, 250, 253, 0.92);
+  --hero-bg:
+    radial-gradient(circle at 88% 12%, #ffd6c2 0, transparent 38%),
+    radial-gradient(circle at 60% 100%, #ffd0e4 0, transparent 45%),
+    linear-gradient(135deg, #efe5ff, #fdeaf6);
+  --about-bg:
+    radial-gradient(circle at 0 100%, #ffd9e8 0, transparent 50%),
+    linear-gradient(125deg, #ffe9dc, #eee3ff);
+  --projects-bg: linear-gradient(180deg, #f5eeff, #fff0f6);
+  --form-bg: linear-gradient(140deg, #eadfff, #ffdfeb 60%, #ffe6d6);
 
   --shadow-small: 0 6px 18px rgba(98, 60, 160, 0.10);
   --shadow-large: 0 20px 45px rgba(98, 60, 160, 0.17);
@@ -48,6 +77,55 @@
   --speed: 0.3s ease;      /* one shared speed for hover transitions */
   --font-heading: "Poppins", "Trebuchet MS", sans-serif;
   --font-body: "Nunito", "Segoe UI", Arial, sans-serif;
+}
+
+/* DARK THEME
+   script.js adds data-theme="dark" to the <html> element.
+   Only the colours change here. The layout stays the same. */
+[data-theme="dark"] {
+  color-scheme: dark;      /* dark scrollbars and form controls */
+
+  --ink: #f7efff;
+  --ink-soft: #d2c5e6;
+  --purple: #c7a5ff;
+  --magenta: #ff9fd0;
+
+  --cream: #181026;
+  --surface: #2a1d42;
+  --pink: #4a2340;
+  --rose: #522539;
+  --lavender: #37285f;
+  --lilac: #432658;
+  --peach: #4e2c2e;
+  --apricot: #4b3226;
+
+  --accent-dark: #e6d6ff;
+  --code-orange: #ffb596;
+  --tag-purple: #dccbff;
+  --tag-pink: #ffc4de;
+  --tag-peach: #ffd0b5;
+  --note-text: #ffe3cd;
+  --footer-text: #dccfee;
+
+  --field-border: #8f79b8;
+  --placeholder: #b5a5ce;
+  --error: #ff9bb0;
+  --success-bg: #173d2e;
+  --success-text: #b8f2d5;
+
+  --header-bg: rgba(28, 19, 44, 0.94);
+  --hero-bg:
+    radial-gradient(circle at 88% 12%, #4f2b3a 0, transparent 38%),
+    radial-gradient(circle at 60% 100%, #4b2145 0, transparent 45%),
+    linear-gradient(135deg, #251840, #2b1734);
+  --about-bg:
+    radial-gradient(circle at 0 100%, #4a2340 0, transparent 50%),
+    linear-gradient(125deg, #3a2331, #2f2150);
+  --projects-bg: linear-gradient(180deg, #1f1533, #28152c);
+  --form-bg: linear-gradient(140deg, #32245a, #43233f 60%, #462b2e);
+
+  --shadow-small: 0 6px 18px rgba(0, 0, 0, 0.30);
+  --shadow-large: 0 20px 45px rgba(0, 0, 0, 0.45);
 }
 
 
@@ -145,7 +223,7 @@ img { display: block; max-width: 100%; height: auto; }
 .button-primary:hover { box-shadow: 0 16px 32px rgba(150, 60, 175, 0.40); }
 
 .button-light {
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-small);
 }
@@ -168,7 +246,7 @@ img { display: block; max-width: 100%; height: auto; }
   padding: 10px 18px;
   border-radius: 12px;
   background: var(--ink);
-  color: var(--white);
+  color: var(--cream);
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: translateY(0); }
@@ -179,7 +257,7 @@ img { display: block; max-width: 100%; height: auto; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 250, 253, 0.92);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   box-shadow: 0 4px 20px rgba(98, 60, 160, 0.12);
 }
@@ -201,6 +279,9 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .brand img { transition: transform 0.3s ease; }
 .brand:hover img { transform: rotate(-8deg) scale(1.06); }
+
+/* The menu sits on the right, next to the theme button */
+.main-nav { margin-left: auto; }
 
 .main-nav ul { display: flex; gap: 4px; }
 
@@ -226,22 +307,43 @@ img { display: block; max-width: 100%; height: auto; }
   left: 16px;
   height: 3px;
   border-radius: 3px;
-  background: var(--gradient-main);
+  background: var(--gradient-text);
   transform: scaleX(0);
   transition: transform var(--speed);
 }
-.main-nav a:hover { background: var(--lilac); color: #5a26ab; }
+.main-nav a:hover { background: var(--lilac); color: var(--accent-dark); }
 .main-nav a:hover::after,
 .main-nav a:focus-visible::after { transform: scaleX(1); }
+
+/* Dark / light mode button */
+.theme-toggle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lilac);
+  color: var(--purple);
+  cursor: pointer;
+  transition: transform var(--speed), box-shadow var(--speed);
+}
+.theme-toggle:hover { transform: rotate(18deg) scale(1.08); box-shadow: var(--shadow-small); }
+
+/* Sun in light mode, moon in dark mode */
+.moon-icon { display: none; }
+[data-theme="dark"] .sun-icon { display: none; }
+[data-theme="dark"] .moon-icon { display: block; }
+
+/* script.js adds this class to <body>, so the new colours fade in smoothly */
+.theme-fade { animation: theme-fade 0.5s ease; }
 
 
 /* ---------- 5. HERO ---------- */
 .hero {
   overflow: hidden;
-  background:
-    radial-gradient(circle at 88% 12%, #ffd6c2 0, transparent 38%),
-    radial-gradient(circle at 60% 100%, #ffd0e4 0, transparent 45%),
-    linear-gradient(135deg, #efe5ff, #fdeaf6);
+  background: var(--hero-bg);
 }
 
 .hero-grid {
@@ -260,7 +362,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 .gradient-text {
-  background: var(--gradient-main);
+  background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -293,12 +395,12 @@ img { display: block; max-width: 100%; height: auto; }
   position: absolute;
   padding: 9px 17px;
   border-radius: 14px;
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-large);
   font: 700 0.95rem/1.4 Consolas, "Courier New", monospace;
   animation: float 5s ease-in-out infinite;
 }
-.tag-html { top: 46%; left: -4%; color: #a83b1c; animation-delay: -1.5s; }
+.tag-html { top: 46%; left: -4%; color: var(--code-orange); animation-delay: -1.5s; }
 .tag-css  { top: 34%; right: -3%; color: var(--purple); animation-delay: -3s; }
 
 
@@ -312,9 +414,7 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 56px;
   padding: 56px;
   border-radius: 36px;
-  background:
-    radial-gradient(circle at 0 100%, #ffd9e8 0, transparent 50%),
-    linear-gradient(125deg, #ffe9dc, #eee3ff);
+  background: var(--about-bg);
 }
 
 .about-text p {
@@ -332,7 +432,7 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 16px;
   padding: 18px 20px;
   border-radius: 20px;
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-small);
   transition: transform 0.25s ease;
 }
@@ -378,7 +478,7 @@ img { display: block; max-width: 100%; height: auto; }
   width: 58px;
   height: 58px;
   border-radius: 18px;
-  background: var(--white);
+  background: var(--surface);
   color: var(--purple);
   transition: transform 0.3s ease;
 }
@@ -389,7 +489,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ---------- 8. PROJECTS ---------- */
 .projects {
   padding-block: 96px;
-  background: linear-gradient(180deg, #f5eeff, #fff0f6);
+  background: var(--projects-bg);
 }
 
 .projects-grid {
@@ -403,7 +503,7 @@ img { display: block; max-width: 100%; height: auto; }
   flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-small);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -431,12 +531,12 @@ img { display: block; max-width: 100%; height: auto; }
   padding: 4px 13px;
   border-radius: 999px;
   background: var(--lavender);
-  color: #4f2496;
+  color: var(--tag-purple);
   font-size: 0.86rem;
   font-weight: 600;
 }
-.tech-list li:nth-child(2) { background: var(--pink);  color: #8a1f58; }
-.tech-list li:nth-child(3) { background: var(--peach); color: #853412; }
+.tech-list li:nth-child(2) { background: var(--pink);  color: var(--tag-pink); }
+.tech-list li:nth-child(3) { background: var(--peach); color: var(--tag-peach); }
 
 
 /* ---------- 9. CONTACT ---------- */
@@ -456,7 +556,7 @@ img { display: block; max-width: 100%; height: auto; }
   padding: 20px 22px;
   border-radius: 20px;
   background: var(--apricot);
-  color: #5c3a2a;
+  color: var(--note-text);
   font-size: 0.97rem;
 }
 
@@ -465,7 +565,7 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 20px;
   padding: 38px;
   border-radius: 32px;
-  background: linear-gradient(140deg, #eadfff, #ffdfeb 60%, #ffe6d6);
+  background: var(--form-bg);
   box-shadow: var(--shadow-large);
   scroll-margin-top: 48px;    /* space below the header after submitting */
 }
@@ -477,15 +577,15 @@ img { display: block; max-width: 100%; height: auto; }
 .field textarea {
   width: 100%;
   padding: 14px 17px;
-  border: 2px solid #a48fc4;
+  border: 2px solid var(--field-border);
   border-radius: 16px;
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .field textarea { min-height: 130px; resize: vertical; }
-.field ::placeholder { color: #75648f; opacity: 1; }
+.field ::placeholder { color: var(--placeholder); opacity: 1; }
 
 .field input:hover,
 .field textarea:hover { border-color: var(--purple); }
@@ -497,30 +597,48 @@ img { display: block; max-width: 100%; height: auto; }
   box-shadow: 0 0 0 4px rgba(122, 63, 209, 0.22);
 }
 
-/* Colour feedback, shown only after the visitor has used a field */
-.field input:user-invalid,
-.field textarea:user-invalid { border-color: #c22953; }
-.field input:user-valid,
-.field textarea:user-valid { border-color: #2f8560; }
+/* Red border. script.js adds aria-invalid="true" to a field with a mistake. */
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] { border-color: var(--error); }
+
+/* Error text under each field. It takes no space while it is empty. */
+.error-message {
+  color: var(--error);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.error-message:empty { display: none; }
 
 .contact-form .button { justify-self: start; }
 
-/* Hidden until a valid form opens the #form-checked link */
+/* Hidden until script.js adds the is-visible class.
+   If JavaScript is off, :target shows it after a valid submit. */
 .form-success {
   display: none;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: #ddf6e9;
-  color: #17563a;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--success-bg);
+  color: var(--success-text);
+  line-height: 1.5;
 }
-.contact-form:target .form-success { display: block; }
+.form-success strong { display: block; }
+.form-success .icon { flex-shrink: 0; width: 34px; height: 34px; }
+
+.form-success.is-visible,
+.contact-form:target .form-success {
+  display: flex;
+  animation: pop-in 0.4s ease;
+}
 
 
 /* ---------- 10. FOOTER ---------- */
 .site-footer {
   padding-block: 56px 28px;
   background: linear-gradient(120deg, var(--lavender), var(--pink) 60%, var(--peach));
-  color: #4f3d69;
+  color: var(--footer-text);
 }
 
 .footer-inner {
@@ -545,7 +663,7 @@ img { display: block; max-width: 100%; height: auto; }
   font-weight: 700;
   transition: background-color var(--speed), color var(--speed);
 }
-.site-footer li a:hover { background: var(--white); color: #5a26ab; }
+.site-footer li a:hover { background: var(--surface); color: var(--accent-dark); }
 
 .copyright {
   width: 100%;
@@ -555,14 +673,52 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 
-/* ---------- 11. ANIMATIONS ---------- */
+/* ---------- 11. BACK TO TOP BUTTON ----------
+   Hidden at first. script.js adds is-visible after 300px of scrolling. */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--gradient-main);
+  color: var(--white);
+  box-shadow: var(--shadow-large);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;         /* also keeps it out of the Tab order */
+  transform: translateY(16px);
+  transition: opacity var(--speed), visibility var(--speed), transform var(--speed);
+}
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top.is-visible:hover { transform: translateY(-5px) scale(1.06); }
+.back-to-top .icon { transition: transform var(--speed); }
+.back-to-top:hover .icon { transform: translateY(-3px); }
+
+
+/* ---------- 12. ANIMATIONS ---------- */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-12px); }
 }
 
+@keyframes theme-fade {
+  from { opacity: 0.3; }
+  to   { opacity: 1; }
+}
 
-/* ---------- 12. RESPONSIVE DESIGN ---------- */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+/* ---------- 13. RESPONSIVE DESIGN ---------- */
 
 /* Tablet: 960px and below */
 @media (max-width: 960px) {
@@ -578,21 +734,27 @@ img { display: block; max-width: 100%; height: auto; }
   .project-image img { height: 100%; object-fit: cover; }
 }
 
-/* Mobile: 700px and below */
-@media (max-width: 700px) {
-  html { scroll-padding-top: 122px; }   /* the header has two rows here */
-  .container { width: calc(100% - 36px); }
+/* Header in two rows: 820px and below.
+   Row 1 has the logo and theme button. Row 2 has the menu. */
+@media (max-width: 820px) {
+  html { scroll-padding-top: 126px; }
 
   .header-inner {
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 6px;
     padding-block: 10px 8px;
   }
   .brand img { width: 38px; height: 38px; }
-  .main-nav { width: 100%; }
+  .main-nav { order: 3; width: 100%; }
   .main-nav ul { justify-content: space-between; gap: 0; }
   .main-nav a { padding: 8px clamp(6px, 2.4vw, 16px); font-size: 0.95rem; }
   .main-nav a::after { right: 8px; left: 8px; }
+}
+
+/* Mobile: 700px and below */
+@media (max-width: 700px) {
+  .container { width: calc(100% - 36px); }
+  .back-to-top { right: 16px; bottom: 16px; }
 
   .hero-grid { grid-template-columns: 1fr; padding-block: 44px 52px; }
   .hero-art { width: min(88%, 360px); }
@@ -624,7 +786,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 
-/* ---------- 13. REDUCED MOTION ----------
+/* ---------- 14. REDUCED MOTION ----------
    Turns movement off for visitors who ask their device for less animation. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

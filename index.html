@@ -16,6 +16,19 @@
 
   <!-- Our own styles -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- Applies a saved dark theme before the page is drawn, so it never flashes white.
+       The rest of the theme code is in script.js. -->
+  <script>
+    try {
+      if (localStorage.getItem("portfolio-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) { /* Storage is blocked, so the light theme is used. */ }
+  </script>
+
+  <!-- Our JavaScript. "defer" runs it after the HTML has loaded. -->
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -39,6 +52,12 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
+      <!-- Dark / light mode button. style.css shows one icon at a time. -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+        <svg class="icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg>
+      </button>
     </div>
   </header>
 
@@ -198,6 +217,7 @@
               <ul class="tech-list">
                 <li>HTML5</li>
                 <li>CSS3</li>
+                <li>JavaScript</li>
               </ul>
             </div>
           </article>
@@ -255,33 +275,41 @@
 
         <!--
           HOW THIS FORM WORKS
-          - "required", "type=email", "minlength" and "maxlength" are HTML validation.
-          - When everything is valid, the browser opens #form-checked, and CSS
-            (:target) shows the message below. No JavaScript is needed.
+          - script.js checks each field and writes any error in the
+            "error-message" paragraph below it.
+          - When everything is valid, script.js shows the success message.
+          - If JavaScript is off, "required", "type=email" and "minlength" still
+            check the fields, and the form opens #form-checked to show the message.
           - The fields have no "name" attribute on purpose, so nothing typed here
             is added to the page address.
           - To connect a backend: add name="..." to each field, then change the
             form's action to your server URL and its method to "post".
         -->
         <form class="contact-form" id="form-checked" action="#form-checked" method="get" aria-describedby="demo-note">
-          <p class="form-success" role="status">
-            <strong>Your details passed validation.</strong>
-            This is a demo, so no message was sent.
-          </p>
-
-          <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" autocomplete="name" minlength="2" maxlength="60" placeholder="Your full name" required>
+          <div class="form-success" id="form-success" role="status" tabindex="-1">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.500 12.500l3 3 6-6.500"/></svg>
+            <p>
+              <strong>Your details passed validation.</strong>
+              This is a demo, so no message was sent.
+            </p>
           </div>
 
           <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" autocomplete="email" maxlength="100" placeholder="you@example.com" required>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" autocomplete="name" minlength="2" maxlength="60" placeholder="Your full name" aria-describedby="name-error" required>
+            <p class="error-message" id="name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" autocomplete="email" maxlength="100" placeholder="you@example.com" aria-describedby="email-error" required>
+            <p class="error-message" id="email-error"></p>
           </div>
 
           <div class="field">
             <label for="message">Message</label>
-            <textarea id="message" rows="5" minlength="10" maxlength="1000" placeholder="Write at least 10 characters" required></textarea>
+            <textarea id="message" rows="5" minlength="10" maxlength="1000" placeholder="Write at least 10 characters" aria-describedby="message-error" required></textarea>
+            <p class="error-message" id="message-error"></p>
           </div>
 
           <button class="button button-primary" type="submit">
@@ -314,6 +342,11 @@
       <p class="copyright">&copy; 2026 Shraddha Damse. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- ========== BACK TO TOP BUTTON ========== -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
 
 </body>
 </html>
