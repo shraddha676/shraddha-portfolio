@@ -17,6 +17,10 @@
    13. Reduced motion
    ========================================================== */
 
+/* Google Fonts: Poppins for headings, Nunito for reading text.
+   An @import must come before all other CSS rules. */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap");
+
 
 /* ---------- 1. COLOURS AND REUSABLE VALUES ----------
    Change a colour here and it updates across the whole site. */
@@ -41,8 +45,9 @@
   --shadow-large: 0 20px 45px rgba(98, 60, 160, 0.17);
 
   --radius: 24px;
-  --font-heading: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
-  --font-body: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --speed: 0.3s ease;      /* one shared speed for hover transitions */
+  --font-heading: "Poppins", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito", "Segoe UI", Arial, sans-serif;
 }
 
 
@@ -64,7 +69,7 @@ body {
   background: var(--cream);
   color: var(--ink-soft);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.05rem;
   line-height: 1.7;
 }
 
@@ -176,7 +181,7 @@ img { display: block; max-width: 100%; height: auto; }
   z-index: 10;
   background: rgba(255, 250, 253, 0.92);
   backdrop-filter: blur(12px);
-  box-shadow: 0 1px 0 rgba(122, 63, 209, 0.12);
+  box-shadow: 0 4px 20px rgba(98, 60, 160, 0.12);
 }
 
 .header-inner {
@@ -200,15 +205,34 @@ img { display: block; max-width: 100%; height: auto; }
 .main-nav ul { display: flex; gap: 4px; }
 
 .main-nav a {
-  display: block;
-  padding: 9px 17px;
-  border-radius: 999px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;           /* comfortable size for tapping */
+  padding: 8px 17px;
+  border-radius: 14px;
   color: var(--ink);
-  font-size: 0.96rem;
-  font-weight: 600;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background-color var(--speed), color var(--speed);
 }
-.main-nav a:hover { background: var(--lavender); color: #5a26ab; }
+
+/* A gradient underline that grows from the centre on hover */
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 6px;
+  left: 16px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gradient-main);
+  transform: scaleX(0);
+  transition: transform var(--speed);
+}
+.main-nav a:hover { background: var(--lilac); color: #5a26ab; }
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after { transform: scaleX(1); }
 
 
 /* ---------- 5. HERO ---------- */
@@ -229,10 +253,10 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 .hero h1 {
-  font-size: clamp(2.7rem, 6.2vw, 4.8rem);
+  font-size: clamp(2.6rem, 5.8vw, 4.6rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.03;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
 }
 
 .gradient-text {
@@ -293,7 +317,12 @@ img { display: block; max-width: 100%; height: auto; }
     linear-gradient(125deg, #ffe9dc, #eee3ff);
 }
 
-.about-text p { margin-top: 18px; font-size: 1.05rem; }
+.about-text p {
+  max-width: 60ch;            /* short lines are easier to read */
+  margin-top: 20px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
 
 .facts { display: grid; gap: 14px; }
 
@@ -458,6 +487,9 @@ img { display: block; max-width: 100%; height: auto; }
 .field textarea { min-height: 130px; resize: vertical; }
 .field ::placeholder { color: #75648f; opacity: 1; }
 
+.field input:hover,
+.field textarea:hover { border-color: var(--purple); }
+
 .field input:focus,
 .field textarea:focus {
   border-color: var(--purple);
@@ -486,9 +518,9 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ---------- 10. FOOTER ---------- */
 .site-footer {
-  padding-block: 48px 28px;
-  background: linear-gradient(120deg, #3d2169, #74296f);
-  color: #f1e4ff;
+  padding-block: 56px 28px;
+  background: linear-gradient(120deg, var(--lavender), var(--pink) 60%, var(--peach));
+  color: #4f3d69;
 }
 
 .footer-inner {
@@ -499,25 +531,27 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 28px;
 }
 
-.footer-name { color: var(--white); font: 700 1.5rem/1.3 var(--font-heading); }
+.footer-name { color: var(--ink); font: 700 1.5rem/1.3 var(--font-heading); }
 
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .site-footer li a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 8px 14px;
-  border-radius: 999px;
-  font-weight: 600;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  border-radius: 14px;
+  color: var(--ink);
+  font-weight: 700;
+  transition: background-color var(--speed), color var(--speed);
 }
-.site-footer li a:hover { background: var(--pink); color: var(--ink); }
-.site-footer :focus-visible { outline-color: var(--white); }
+.site-footer li a:hover { background: var(--white); color: #5a26ab; }
 
 .copyright {
   width: 100%;
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 0.92rem;
+  border-top: 1px solid rgba(122, 63, 209, 0.25);
+  font-size: 0.95rem;
 }
 
 
@@ -557,7 +591,8 @@ img { display: block; max-width: 100%; height: auto; }
   .brand img { width: 38px; height: 38px; }
   .main-nav { width: 100%; }
   .main-nav ul { justify-content: space-between; gap: 0; }
-  .main-nav a { padding: 9px clamp(6px, 2.4vw, 16px); font-size: 0.9rem; }
+  .main-nav a { padding: 8px clamp(6px, 2.4vw, 16px); font-size: 0.95rem; }
+  .main-nav a::after { right: 8px; left: 8px; }
 
   .hero-grid { grid-template-columns: 1fr; padding-block: 44px 52px; }
   .hero-art { width: min(88%, 360px); }
@@ -573,7 +608,8 @@ img { display: block; max-width: 100%; height: auto; }
   .contact-form .button { justify-self: stretch; }
 
   .footer-inner { flex-direction: column; align-items: flex-start; }
-  .site-footer ul { margin-left: -14px; }
+  .site-footer ul { gap: 0; margin-left: -7px; }
+  .site-footer li a { padding-inline: 7px; }
 }
 
 /* Small phones: 540px and below */

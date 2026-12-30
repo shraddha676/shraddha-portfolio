@@ -32,7 +32,17 @@ shraddha-portfolio/
 - Layouts for mobile, tablet and desktop, using CSS Grid, Flexbox and media queries
 - Hover effects and gentle animations, which switch off if the visitor's device asks for reduced motion
 - Semantic HTML, form labels, image alt text and visible keyboard focus
-- Original SVG illustrations and free Google Fonts
+- Original SVG illustrations and free Google Fonts (Poppins and Nunito)
+
+## Week 2: Style It with CSS
+
+- Colour scheme, shadows and fonts stored as CSS variables
+- Poppins and Nunito imported from Google Fonts in `style.css`
+- Sticky navigation with a soft shadow and an animated underline
+- Three project cards side by side on laptops, and one per row on phones
+- Hover and focus effects on links, buttons, cards and form fields
+- Pastel gradient footer
+- Links and buttons at least 44px tall, so they are easy to tap
 
 ## About the contact form
 
