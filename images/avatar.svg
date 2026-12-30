@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9b2ff"/>
+      <stop offset="0.550" stop-color="#ffb8d6"/>
+      <stop offset="1" stop-color="#ffcfae"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9560e6"/>
+      <stop offset="1" stop-color="#7440c4"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eadfff"/>
+    </linearGradient>
+    <clipPath id="circle"><circle cx="240" cy="245" r="205"/></clipPath>
+  </defs>
+
+  <!-- Background -->
+  <circle cx="240" cy="245" r="205" fill="url(#bg)"/>
+  <circle cx="240" cy="225" r="150" fill="#fff" opacity="0.280"/>
+
+  <g clip-path="url(#circle)">
+    <!-- Hair behind the shoulders -->
+    <path d="M240 78c-66 0-98 46-98 108 0 58-22 92-14 150 5 34 40 44 66 34h92c26 10 61 0 66-34 8-58-14-92-14-150 0-62-32-108-98-108z" fill="#3b2549"/>
+
+    <!-- Body -->
+    <path d="M100 470c0-94 34-140 96-154h88c62 14 96 60 96 154z" fill="url(#top)"/>
+    <!-- Neck -->
+    <path d="M212 262h56v48c0 38-56 38-56 0z" fill="#dd9c7c"/>
+    <path d="M196 314c8 44 80 44 88 0" fill="none" stroke="#d9c4ff" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- Ears and face -->
+    <circle cx="172" cy="208" r="13" fill="#e9ad8d"/>
+    <circle cx="308" cy="208" r="13" fill="#e9ad8d"/>
+    <path d="M174 180c0-46 28-72 66-72s66 26 66 72c0 58-28 100-66 100s-66-42-66-100z" fill="#f4bd9d"/>
+
+    <!-- Hair in front -->
+    <path d="M240 88c-52 0-78 38-74 104 10-10 16-22 20-36 34-2 66-14 84-34 8 22 22 38 44 48 2-52-24-82-74-82z" fill="#4a2f5c"/>
+
+    <!-- Flower clip -->
+    <g transform="translate(300 128)">
+      <g fill="#ff8fbd">
+        <circle cy="-10" r="8"/><circle cx="9.500" cy="-3" r="8"/><circle cx="6" cy="8" r="8"/><circle cx="-6" cy="8" r="8"/><circle cx="-9.500" cy="-3" r="8"/>
+      </g>
+      <circle r="5.500" fill="#fff0c2"/>
+    </g>
+
+    <!-- Face details -->
+    <g fill="none" stroke="#4a2f5c" stroke-width="4" stroke-linecap="round">
+      <path d="M200 180q11-7 22-2M258 178q11-5 22 2"/>
+    </g>
+    <ellipse cx="212" cy="202" rx="6.500" ry="8" fill="#33214f"/>
+    <ellipse cx="268" cy="202" rx="6.500" ry="8" fill="#33214f"/>
+    <circle cx="214.500" cy="199" r="2.200" fill="#fff"/>
+    <circle cx="270.500" cy="199" r="2.200" fill="#fff"/>
+    <path d="M240 208q-5 13 2 15" fill="none" stroke="#d48d6d" stroke-width="3.500" stroke-linecap="round"/>
+    <path d="M218 238q22 23 44 0z" fill="#fff" stroke="#b8475f" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="194" cy="226" rx="12" ry="7" fill="#ff8fa6" opacity="0.500"/>
+    <ellipse cx="286" cy="226" rx="12" ry="7" fill="#ff8fa6" opacity="0.500"/>
+    <circle cx="172" cy="224" r="4.500" fill="#fff0c2"/>
+    <circle cx="308" cy="224" r="4.500" fill="#fff0c2"/>
+
+    <!-- Desk -->
+    <rect x="20" y="430" width="440" height="60" fill="#fff3ec"/>
+  </g>
+
+  <!-- Laptop -->
+  <rect x="146" y="322" width="188" height="112" rx="13" fill="url(#lid)" stroke="#cdb7f3" stroke-width="3"/>
+  <path d="M222 364l-15 14 15 14M258 364l15 14-15 14M246 358l-12 40" fill="none" stroke="#9a63e0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="122" y="430" width="236" height="13" rx="6.500" fill="#bda3ea"/>
+
+  <!-- Hands resting on the laptop edges -->
+  <ellipse cx="143" cy="417" rx="16" ry="14" fill="#f4bd9d"/>
+  <ellipse cx="337" cy="417" rx="16" ry="14" fill="#f4bd9d"/>
+
+  <!-- Sparkles -->
+  <path d="M74 92q3 19 21 22-18 3-21 22-3-19-21-22 18-3 21-22z" fill="#9a63e0"/>
+  <path d="M410 62q3 15 17 18-14 3-17 18-3-15-17-18 14-3 17-18z" fill="#ff8fbd"/>
+  <circle cx="440" cy="330" r="9" fill="#ff9f73"/>
+  <circle cx="40" cy="318" r="7" fill="#ff8fbd"/>
+</svg>
